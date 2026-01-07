@@ -1,0 +1,173 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0e0e0e;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Times New Roman", serif;
+}
+
+/* =====================
+   OVERLAY START
+===================== */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: #0e0e0e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  cursor: pointer;
+}
+
+#startText {
+  color: #777;
+  font-size: 20px;
+  letter-spacing: 1px;
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+/* =====================
+   LYRIC CONTAINER
+===================== */
+#container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#lyric {
+  color: #555;
+  font-size: 26px;
+  text-align: center;
+  line-height: 1.6;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+/* =====================
+   KARAOKE EFFECT
+===================== */
+.word {
+  color: #555;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.word.active {
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(255,255,255,0.4);
+}
+
+/* =====================
+   POPUP HIGO <3
+===================== */
+#popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  z-index: 15;
+}
+
+#popup.show {
+  opacity: 1;
+}
+
+#popup img {
+  max-width: 260px;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  animation: popIn 0.6s ease;
+}
+
+.popup-text {
+  margin-top: 16px;
+  font-size: 24px;
+  color: #ffffff;
+  letter-spacing: 1px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards;
+  animation-delay: 0.2s;
+}
+
+/* =====================
+   ANIMATIONS
+===================== */
+@keyframes popIn {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.lyric-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lyric-wrap.column {
+  flex-direction: column;
+}
+
+.lyric-img {
+  max-width: 160px;
+  border-radius: 14px;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatUp {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-60px); }
+}
+
+.hug {
+  transform: scale(1.03);
+  filter: blur(1px);
+  transition: 0.4s ease;
+}
+
